@@ -1,7 +1,9 @@
 # UART Transmitter and Receiver (Verilog)
 
 ## Overview
-FSM-based UART TX and RX. Frame: 1 start bit, 8 data bits (LSB first), 1 stop bit, no parity.
+This project implements a UART (Universal Asynchronous Receiver Transmitter) in Verilog. UART is a serial protocol that sends data over a single line without a shared clock, so both sides must use the same bit period.
+
+The transmitter converts an 8-bit parallel word into a frame with a start bit, 8 data bits and a stop bit. The receiver detects the start bit, samples each bit at its middle and rebuilds the byte. Both are designed as finite state machines, and the design is verified by connecting TX to RX in a loopback simulation.
 
 ## Features
 - Parameterized bit period (`CLKS_PER_BIT`, default 10)
